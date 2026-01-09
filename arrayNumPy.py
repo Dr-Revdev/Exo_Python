@@ -7,7 +7,10 @@ n = 200
 
 # Liste des x et calcule de la fonction f(x) = x*cos(2x)*cos(3x) pour chaque x de l'échantillon ici x = [0, 7] avec n points
 X = np.linspace(0, 7.0, n)
-Y = X * np.cos(2 * X) * np.cos(3 * X)
+def f(x):
+    return x * np.cos(2 * x) * np.cos(3 * x)
+
+Y = f(X)
 
 # Calcule de la dérivée approchée pour chaque x
 DY = np.zeros(n)
@@ -23,7 +26,7 @@ for i in range(0, n - 1):
 
 # Estimation du x max et calcule de f(x max)
 xMax = X[k] + (X[k+1] - X[k]) * (-DY[k]/(DY[k + 1] - DY[k]))
-FxMax = xMax * mt.cos(2 * xMax) * mt.cos(3 * xMax)
+FxMax = f(xMax)
 
 print("xMax = ", xMax, "f(xMax) =", FxMax)
 
